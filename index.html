@@ -1,0 +1,466 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>30-Day Productivity System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+            line-height: 1.6;
+            color: #1a1a1a;
+            background: #ffffff;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            padding: 40px 0;
+            border-bottom: 1px solid #e5e5e5;
+            position: sticky;
+            top: 0;
+            background: #ffffff;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 18px;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: #000;
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            background: #333;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #000;
+            border: 1px solid #e0e0e0;
+        }
+
+        .btn-secondary:hover {
+            background: #e8e8e8;
+            transform: translateY(-2px);
+        }
+
+        .hero {
+            padding: 80px 0 60px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: #f0f0f0;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 500;
+            margin-bottom: 20px;
+            color: #666;
+        }
+
+        h1 {
+            font-size: 48px;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 24px;
+            letter-spacing: -1px;
+        }
+
+        .hero-subtitle {
+            font-size: 18px;
+            color: #555;
+            margin-bottom: 40px;
+            line-height: 1.7;
+            max-width: 700px;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 60px;
+            flex-wrap: wrap;
+        }
+
+        .btn-large {
+            padding: 16px 32px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 8px;
+        }
+
+        .btn-primary.btn-large {
+            min-width: 200px;
+        }
+
+        .btn-secondary.btn-large {
+            min-width: 200px;
+        }
+
+        .problem-section {
+            padding: 60px 0;
+            border-top: 1px solid #e5e5e5;
+        }
+
+        .section-title {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 40px;
+            letter-spacing: -0.5px;
+        }
+
+        .problem-text {
+            font-size: 16px;
+            color: #444;
+            margin-bottom: 24px;
+            line-height: 1.8;
+        }
+
+        .problem-highlight {
+            background: #fef3c7;
+            padding: 24px;
+            border-radius: 8px;
+            margin: 32px 0;
+            border-left: 4px solid #f59e0b;
+        }
+
+        .problem-highlight p {
+            font-size: 16px;
+            color: #333;
+            line-height: 1.8;
+        }
+
+        .losses-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin: 40px 0;
+        }
+
+        .loss-item {
+            padding: 24px;
+            background: #f9f9f9;
+            border-radius: 8px;
+            border: 1px solid #e5e5e5;
+        }
+
+        .loss-item h3 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: #000;
+        }
+
+        .loss-item p {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .solution-section {
+            padding: 60px 0;
+            border-top: 1px solid #e5e5e5;
+        }
+
+        .solution-intro {
+            font-size: 18px;
+            color: #333;
+            margin-bottom: 40px;
+            line-height: 1.8;
+        }
+
+        .features-list {
+            list-style: none;
+            margin: 40px 0;
+        }
+
+        .features-list li {
+            padding: 20px 0;
+            border-bottom: 1px solid #e5e5e5;
+            font-size: 16px;
+            color: #333;
+            line-height: 1.7;
+        }
+
+        .features-list li:last-child {
+            border-bottom: none;
+        }
+
+        .features-list strong {
+            color: #000;
+            font-weight: 600;
+        }
+
+        .cta-section {
+            padding: 80px 0;
+            text-align: center;
+            border-top: 1px solid #e5e5e5;
+        }
+
+        .cta-section h2 {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            letter-spacing: -0.5px;
+        }
+
+        .cta-section p {
+            font-size: 18px;
+            color: #555;
+            margin-bottom: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-buttons-center {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        footer {
+            padding: 40px 0;
+            border-top: 1px solid #e5e5e5;
+            text-align: center;
+            color: #999;
+            font-size: 14px;
+        }
+
+        .trust-badge {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 20px;
+            background: #f0f0f0;
+            border-radius: 6px;
+            font-size: 13px;
+            color: #666;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 36px;
+            }
+
+            .section-title {
+                font-size: 24px;
+            }
+
+            .losses-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-buttons,
+            .cta-buttons-center {
+                flex-direction: column;
+            }
+
+            .btn-large {
+                width: 100%;
+            }
+
+            .nav-buttons {
+                gap: 8px;
+            }
+
+            .btn {
+                padding: 8px 16px;
+                font-size: 13px;
+            }
+
+            .hero {
+                padding: 60px 0 40px;
+            }
+
+            .hero-subtitle {
+                font-size: 16px;
+            }
+        }
+
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #000;
+            color: #fff;
+            padding: 16px 24px;
+            border-radius: 8px;
+            font-size: 14px;
+            z-index: 1000;
+            animation: slideIn 0.3s ease;
+            max-width: 300px;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">Productivity System</div>
+                <div class="nav-buttons">
+                    <button class="btn btn-secondary" onclick="handleWaitlist()">Join Waitlist</button>
+                    <button class="btn btn-primary" onclick="handleBuyNow()">Buy Now</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <div class="hero-badge">Limited Time Offer</div>
+                <h1>Every day you stay disorganized costs you 2-3 hours of wasted time. Here's how to get them back.</h1>
+                <p class="hero-subtitle">You know the feeling: 6 PM hits and you've been "busy" all day but accomplished nothing that actually mattered. Your inbox owns you. Your calendar is a disaster. You're working harder than ever but falling further behind.</p>
+                <div class="cta-buttons">
+                    <button class="btn btn-primary btn-large" onclick="handleBuyNow()">Get Instant Access</button>
+                    <button class="btn btn-secondary btn-large" onclick="handleWaitlist()">Join the Waitlist</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="problem-section">
+            <div class="container">
+                <h2 class="section-title">The Problem Isn't Your Work Ethic</h2>
+                <p class="problem-text">It's that nobody taught you <strong>how to work</strong>.</p>
+                
+                <div class="problem-highlight">
+                    <p><strong>Without a real system, you're losing:</strong></p>
+                </div>
+
+                <div class="losses-grid">
+                    <div class="loss-item">
+                        <h3>2-3 hours daily</h3>
+                        <p>Wasted on context switching, email chaos, and decision fatigue</p>
+                    </div>
+                    <div class="loss-item">
+                        <h3>Constant stress</h3>
+                        <p>Never knowing what's actually important or when it's due</p>
+                    </div>
+                    <div class="loss-item">
+                        <h3>Missed opportunities</h3>
+                        <p>Too busy reacting to ever be proactive about growth</p>
+                    </div>
+                    <div class="loss-item">
+                        <h3>Burnout</h3>
+                        <p>Working longer hours but seeing fewer results</p>
+                    </div>
+                </div>
+
+                <p class="problem-text">The worst part? You know something's wrong. You've tried apps, planners, and productivity hacks. Nothing sticks because they don't address the real issue: <strong>you don't have a system</strong>.</p>
+            </div>
+        </section>
+
+        <section class="solution-section">
+            <div class="container">
+                <h2 class="section-title">The 30-Day Productivity System</h2>
+                <p class="solution-intro">This isn't another app or another hack. It's a complete, proven system that takes 30 days to implement and then runs on autopilot for the rest of your life.</p>
+
+                <ul class="features-list">
+                    <li><strong>Day 1-5: Foundation</strong> — Clear the chaos. We'll help you capture everything that's living in your head and scattered across 12 different apps.</li>
+                    <li><strong>Day 6-15: Structure</strong> — Build your system. Learn the exact framework used by CEOs, entrepreneurs, and high-performers to organize their work.</li>
+                    <li><strong>Day 16-25: Automation</strong> — Make it effortless. Set up the routines and habits that keep your system running without constant maintenance.</li>
+                    <li><strong>Day 26-30: Mastery</strong> — Own it. Fine-tune your system and learn the advanced techniques that separate good from exceptional.</li>
+                </ul>
+
+                <p class="problem-text" style="margin-top: 40px;">By the end of 30 days, you'll have:</p>
+                <ul class="features-list">
+                    <li>✓ A clear inbox (and a system to keep it that way)</li>
+                    <li>✓ A realistic calendar that actually reflects your priorities</li>
+                    <li>✓ A decision-making framework for what matters</li>
+                    <li>✓ 5-10 hours back per week (minimum)</li>
+                    <li>✓ The confidence that nothing important is falling through the cracks</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="cta-section">
+            <div class="container">
+                <h2>Stop Wasting Time. Start Getting Results.</h2>
+                <p>The 30-Day Productivity System is ready. You just need to commit to 30 days of implementation.</p>
+                <div class="cta-buttons-center">
+                    <button class="btn btn-primary btn-large" onclick="handleBuyNow()">Buy Now - $47</button>
+                    <button class="btn btn-secondary btn-large" onclick="handleWaitlist()">Join Waitlist (Free)</button>
+                </div>
+                <div class="trust-badge">
+                    ✓ Instant digital access | ✓ 30-day money-back guarantee | ✓ Lifetime updates
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 30-Day Productivity System. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Track page view on load
+        function trackPageView() {
+            const views = JSON.parse(localStorage.getItem('pageViews') || '0');
+            localStorage.setItem('pageViews', JSON.stringify(views + 1));
+        }
+
+        // Handle Buy Now button
+        function handleBuyNow() {
+            const clicks = JSON.parse(localStorage.getItem('buyNowClicks') || '0');
+            localStorage.setItem('buyNowClicks', JSON.stringify(clicks + 1));
+            
+            const timestamp = new Date().toISOString();
+            const
